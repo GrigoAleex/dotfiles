@@ -1,0 +1,90 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 34,
+    "margin-top": 10,
+    "margin-left": 20,
+    "margin-right": 20,
+    "spacing": 4,
+
+    "modules-left":   ["hyprland/workspaces", "hyprland/window"],
+    "modules-center": ["temperature#cpu", "temperature#gpu", "memory", "disk", "custom/claude"],
+    "modules-right":  ["network", "bluetooth", "pulseaudio", "clock"],
+
+    "hyprland/workspaces": {
+        "format": "{id}",
+        "on-scroll-up": "hyprctl dispatch workspace e+1",
+        "on-scroll-down": "hyprctl dispatch workspace e-1"
+    },
+    "hyprland/window": {
+        "max-length": 50,
+        "separate-outputs": true
+    },
+
+    "temperature#cpu": {
+        "hwmon-path-abs": "/sys/devices/pci0000:00/0000:00:18.3/hwmon",
+        "input-filename": "temp1_input",
+        "critical-threshold": 85,
+        "interval": 3,
+        "format": "󰻠  CPU {temperatureC}°",
+        "tooltip-format": "CPU (Tctl): {temperatureC}°C"
+    },
+    "temperature#gpu": {
+        "hwmon-path-abs": "/sys/devices/pci0000:00/0000:00:03.1/0000:07:00.0/hwmon",
+        "input-filename": "temp1_input",
+        "critical-threshold": 85,
+        "interval": 3,
+        "format": "󰢮  GPU {temperatureC}°",
+        "tooltip-format": "GPU (RX 580 edge): {temperatureC}°C"
+    },
+    "memory": {
+        "interval": 5,
+        "format": "󰍛  {used:0.1f}/{total:0.0f}G",
+        "tooltip-format": "RAM  used {used:0.1f} GiB · free {avail:0.1f} GiB\nSwap used {swapUsed:0.1f} GiB · free {swapAvail:0.1f} GiB"
+    },
+    "disk": {
+        "interval": 30,
+        "paths": ["/"],
+        "format": "󰋊  {used} / {total}",
+        "tooltip-format": "SSD ({path})  used {used} · free {free} ({percentage_free}% free)"
+    },
+
+    "custom/claude": {
+        "exec": "~/.config/waybar/scripts/claude-usage.py",
+        "return-type": "json",
+        "interval": 60,
+        "on-click": "pkill -RTMIN+8 waybar",
+        "signal": 8
+    },
+
+    "network": {
+        "format-wifi": "{icon}",
+        "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+        "format-ethernet": "󰈀",
+        "format-disconnected": "󰤮",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}",
+        "tooltip-format-ethernet": "{ifname}\n{ipaddr}",
+        "on-click": "nm-connection-editor"
+    },
+    "bluetooth": {
+        "format": "󰂯",
+        "format-disabled": "󰂲",
+        "format-off": "󰂲",
+        "format-connected": "󰂱 {num_connections}",
+        "tooltip-format": "{controller_alias}\t{controller_address}",
+        "tooltip-format-connected": "{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}",
+        "on-click": "kitty -e bluetoothctl"
+    },
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "󰝟",
+        "format-icons": { "default": ["󰕿", "󰖀", "󰕾"], "headphone": "󰋋" },
+        "scroll-step": 5,
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    },
+    "clock": {
+        "format": "{:%a %d %b  %H:%M}",
+        "tooltip-format": "<tt>{calendar}</tt>"
+    }
+}

@@ -1,0 +1,60 @@
+* {
+    font-family: "Cantarell", "0xProto Nerd Font Propo", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 0;
+    border: none;
+}
+
+/* The floating frosted-glass pill */
+window#waybar {
+    background: rgba(30, 30, 36, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+tooltip {
+    background: rgba(30, 30, 36, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+}
+
+#workspaces { margin-left: 6px; }
+#workspaces button {
+    padding: 0 8px;
+    margin: 4px 1px;
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.55);
+    background: transparent;
+}
+#workspaces button.active {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.18);
+}
+#workspaces button:hover { background: rgba(255, 255, 255, 0.10); }
+
+#window { padding: 0 10px; }
+window#waybar.empty #window { background: transparent; }
+
+#temperature, #memory, #disk, #custom-claude,
+#network, #bluetooth, #pulseaudio, #clock {
+    padding: 0 10px;
+    margin: 4px 0;
+    border-radius: 8px;
+}
+
+#network:hover, #bluetooth:hover, #pulseaudio:hover, #clock:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+#temperature.critical { color: #ff6b6b; }
+#network.disconnected, #bluetooth.off, #bluetooth.disabled, #pulseaudio.muted {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+#clock { margin-right: 6px; }
+
+#custom-claude.warning  { color: #ffb86c; }
+#custom-claude.critical { color: #ff6b6b; }
+#custom-claude.error, #custom-claude.stale { color: rgba(255, 255, 255, 0.4); }

@@ -1,0 +1,60 @@
+-- Spring Boot support: Spring Boot Language Server (same engine as VS Code / Spring Tools)
+-- gives completion + validation in application.properties/yml, bean/endpoint symbols,
+-- @Value / @ConfigurationProperties navigation, live hovers on running apps.
+return {
+  {
+    "mason-org/mason.nvim",
+    opts = { ensure_installed = { "vscode-spring-boot-tools", "google-java-format", "lemminx" } },
+  },
+  {
+    "JavaHello/spring-boot.nvim",
+    ft = { "java", "yaml", "jproperties" },
+    dependencies = { "mfussenegger/nvim-jdtls" },
+    opts = {},
+  },
+  {
+    "mfussenegger/nvim-jdtls",
+    dependencies = { "JavaHello/spring-boot.nvim" },
+    opts = {
+      -- Hook into LazyVim's jdtls config to add the Spring Boot jdtls extensions
+      jdtls = function(config)
+        local ok, spring = pcall(require, "spring_boot")
+        if ok then
+          config.init_options = config.init_options or {}
+          config.init_options.bundles = config.init_options.bundles or {}
+          vim.list_extend(config.init_options.bundles, spring.java_extensions())
+        end
+        return config
+      end,
+      settings = {
+        java = {
+          configuration = { updateBuildConfiguration = "interactive" },
+          inlayHints = { parameterNames = { enabled = "all" } },
+          referencesCodeLens = { enabled = true },
+          implementationsCodeLens = { enabled = true },
+          signatureHelp = { enabled = true },
+          contentProvider = { preferred = "fernflower" }, -- decompile .class like IntelliJ
+          saveActions = { organizeImports = false },
+          completion = {
+            favoriteStaticMembers = {
+              "org.junit.jupiter.api.Assertions.*",
+              "org.assertj.core.api.Assertions.*",
+              "org.mockito.Mockito.*",
+              "org.mockito.ArgumentMatchers.*",
+              "org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*",
+              "org.springframework.test.web.servlet.result.MockMvcResultMatchers.*",
+              "org.hamcrest.Matchers.*",
+            },
+            importOrder = { "java", "javax", "jakarta", "org", "com", "" },
+          },
+          sources = { organizeImports = { starThreshold = 99, staticStarThreshold = 99 } },
+          codeGeneration = {
+            toString = { template = "${object.className}{${member.name()}=${member.value}, ${otherMembers}}" },
+            hashCodeEquals = { useJava7Objects = true },
+            useBlocks = true,
+          },
+        },
+      },
+    },
+  },
+}
