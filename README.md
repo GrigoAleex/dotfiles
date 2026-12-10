@@ -10,7 +10,7 @@ Each top-level directory is a package that mirrors `$HOME`.
 | `nvim`      | LazyVim-based Neovim config                                             |
 | `hypr`      | Hyprland (`hyprland.lua`) and hyprpaper                                 |
 | `waybar`    | Waybar config, style, and a Claude usage module script                 |
-| `claude`    | Claude Code `settings.json`, status line, global `CLAUDE.md`, `rules/`, BLUF output style |
+| `claude`    | Claude Code `settings.json`, status line, global `CLAUDE.md`, `rules/`, BLUF output style, `diagram` agent + Excalidraw skill |
 | `git`       | `.gitconfig` and global gitignore                                       |
 | `gh`        | GitHub CLI `config.yml` (no auth tokens)                                |
 | `ulauncher` | Ulauncher settings and autostart entry                                  |
@@ -37,7 +37,7 @@ To remove the symlinks: `stow -D <pkg>`.
 - **bash**: requires [oh-my-posh](https://ohmyposh.dev/) and optionally [SDKMAN](https://sdkman.io/).
 - **waybar**: `scripts/claude-usage.py` reads the Claude Code OAuth token from
   `~/.claude/.credentials.json` at runtime. Log in to Claude Code first.
-- **claude** status line uses `jq`.
+- **claude** status line uses `jq`. The `diagram` agent needs Node >= 20 (`npx mcp-excalidraw-server`).
 - **hypr**: `hyprpaper.conf` points to a wallpaper in `~/Pictures/Wallpapers/`, which isn't included in this repo.
 - **gh**: run `gh auth login`. Credentials (`hosts.yml`) are intentionally not tracked.
 
