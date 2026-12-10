@@ -36,5 +36,19 @@
     "claude-opus-4-7": {
       "autoCompactWindow": 1000000
     }
+  },
+  "outputStyle": "BLUF",
+  "effortLevel": "high",
+  "enabledPlugins": {
+    "superpowers@claude-plugins-official": true,
+    "caveman@caveman": true
+  },
+  "extraKnownMarketplaces": {
+    "caveman": {
+      "source": {
+        "source": "github",
+        "repo": "juliusbrussee/caveman"
+      }
+    }
   }
 }
