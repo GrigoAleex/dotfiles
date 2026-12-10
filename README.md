@@ -7,7 +7,8 @@ Each top-level directory is a package that mirrors `$HOME`.
 |-------------|-------------------------------------------------------------------------|
 | `bash`      | `.bashrc`, `.bash_profile`, `.bash_logout` (oh-my-posh Catppuccin Frappé, SDKMAN) |
 | `tmux`      | `.tmux.conf` (plugins via TPM)                                          |
-| `nvim`      | LazyVim-based Neovim config                                             |
+| `nvim`      | LazyVim-based Neovim config (Java/Spring, Claude Code integration)      |
+| `prettier-java` | Changed-lines-only Java formatter used by nvim on save              |
 | `hypr`      | Hyprland (`hyprland.lua`) and hyprpaper                                 |
 | `waybar`    | Waybar config, style, and a Claude usage module script                 |
 | `claude`    | Claude Code `settings.json` and status line script                      |
@@ -21,7 +22,7 @@ Each top-level directory is a package that mirrors `$HOME`.
 sudo dnf install stow            # or your distro's equivalent
 git clone https://github.com/GrigoAleex/dotfiles.git ~/dotfiles
 cd ~/dotfiles
-stow bash tmux nvim hypr waybar claude git gh ulauncher   # or pick only some
+stow bash tmux nvim prettier-java hypr waybar claude git gh ulauncher   # or pick only some
 ```
 
 Stow refuses to overwrite existing files. Back up or remove the originals first,
@@ -34,6 +35,8 @@ To remove the symlinks: `stow -D <pkg>`.
 - **tmux**: install [TPM](https://github.com/tmux-plugins/tpm)
   (`git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm`), then press `prefix + I`.
 - **nvim**: open Neovim, and lazy.nvim installs plugins pinned in `lazy-lock.json`.
+  Java needs a JDK 25 under SDKMAN for jdtls, and the `prettier-java` package.
+- **prettier-java**: `cd ~/.local/share/prettier-java && npm ci` (needs Node).
 - **bash**: requires [oh-my-posh](https://ohmyposh.dev/) and optionally [SDKMAN](https://sdkman.io/).
 - **waybar**: `scripts/claude-usage.py` reads the Claude Code OAuth token from
   `~/.claude/.credentials.json` at runtime. Log in to Claude Code first.

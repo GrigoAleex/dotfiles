@@ -26,6 +26,8 @@ require("lazy").setup({
     { import = "lazyvim.plugins.extras.editor.neo-tree" },
     { import = "lazyvim.plugins.extras.coding.mini-surround" },
     { import = "lazyvim.plugins.extras.util.dot" },
+    -- Claude Code IDE integration (selection/buffer sharing, diffs)
+    { import = "lazyvim.plugins.extras.ai.claudecode" },
     { import = "plugins" },
   },
   defaults = { lazy = false, version = false },

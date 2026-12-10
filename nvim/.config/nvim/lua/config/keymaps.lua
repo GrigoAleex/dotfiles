@@ -65,6 +65,7 @@ map("n", "<C-F9>", function() build_cmd("build") end, { desc = "Build project (C
 map("n", "<leader>ji", function() build_cmd("install") end, { desc = "Install (skip tests)" })
 map("n", "<leader>jt", function() build_cmd("test") end, { desc = "Run all tests (build tool)" })
 map("n", "<leader>jd", function() require("dap").continue() end, { desc = "Debug main class" })
+map("n", "<leader>je", function() require("config.endpoints").pick() end, { desc = "List endpoints (Spring MVC / Jersey)" })
 map("n", "<leader>ju", function()
   if vim.bo.filetype == "java" then require("jdtls").update_projects_config() end
 end, { desc = "Reload Maven/Gradle project" })
