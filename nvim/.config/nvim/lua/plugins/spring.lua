@@ -4,7 +4,7 @@
 return {
   {
     "mason-org/mason.nvim",
-    opts = { ensure_installed = { "vscode-spring-boot-tools", "google-java-format", "lemminx" } },
+    opts = { ensure_installed = { "vscode-spring-boot-tools", "lemminx" } },
   },
   {
     "JavaHello/spring-boot.nvim",
@@ -18,6 +18,11 @@ return {
     opts = {
       -- Hook into LazyVim's jdtls config to add the Spring Boot jdtls extensions
       jdtls = function(config)
+        -- jdtls itself needs a Java 25 runtime; JAVA_HOME (SDKMAN current) may be older
+        local jdk25 = vim.fn.glob(vim.fn.expand("~/.sdkman/candidates/java/25*"), false, true)[1]
+        if jdk25 then
+          table.insert(config.cmd, 2, "--java-executable=" .. jdk25 .. "/bin/java")
+        end
         local ok, spring = pcall(require, "spring_boot")
         if ok then
           config.init_options = config.init_options or {}
@@ -29,7 +34,7 @@ return {
       settings = {
         java = {
           configuration = { updateBuildConfiguration = "interactive" },
-          inlayHints = { parameterNames = { enabled = "all" } },
+          inlayHints = { parameterNames = { enabled = "none" } },
           referencesCodeLens = { enabled = true },
           implementationsCodeLens = { enabled = true },
           signatureHelp = { enabled = true },

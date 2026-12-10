@@ -2,3 +2,4 @@
 .credentials.json
 hosts.yml
 *.bak*
+node_modules/
